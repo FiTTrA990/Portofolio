@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Fittra Novria Rizky | Portfolio</title>
+    <meta name="description" content="Portfolio of Muhammad Fittra Novria Rizky, Computer Science student at Universitas Pendidikan Indonesia focusing on UI/UX, web development, and photography.">
+    <meta property="og:title" content="Muhammad Fittra Novria Rizky | Portfolio">
+    <meta property="og:description" content="UI/UX, web development, game development, and photography portfolio.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e1726'/%3E%3Cpath d='M18 46V18h28v7H26v4h16v7H26v10z' fill='%23d3202f'/%3E%3C/svg%3E">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Palet "indigo" bawaan Tailwind dipetakan ke merah, supaya modal yang dibuat script.js ikut berganti warna -->
+    <script>
+        tailwind.config = { theme: { extend: { colors: { indigo: {
+            100: '#fbdfe2', 200: '#f5b3ba', 300: '#ee8791', 400: '#e35563',
+            500: '#d3202f', 600: '#d3202f', 700: '#b01925', 800: '#7d111a'
+        } } } } };
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased overflow-x-hidden is-preloading">
+    <!-- Preloader (Akaru-inspired curtain with FITTRA wordmark) -->
+    <div id="preloader" aria-hidden="true">
+        <div class="preloader-meta mono">
+            <span>BANDUNG, INDONESIA</span>
+            <span>PORTFOLIO &copy; <span id="preloader-year">2026</span></span>
+        </div>
+        <div class="preloader-center">
+            <div class="preloader-wordmark" aria-label="Fittra">
+                <span class="preloader-outline">FITTRA</span>
+                <span id="preloader-fill" class="preloader-fill">FITTRA</span>
+            </div>
+        </div>
+        <div class="preloader-bottom">
+            <div class="preloader-bar"><span id="preloader-bar-fill"></span></div>
+            <div class="preloader-status mono">
+                <span>LOADING EXPERIENCE</span>
+                <span id="preloader-percent">000%</span>
+            </div>
+        </div>
+        <svg class="curtain-curve" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,0 L1440,0 L1440,0 Q720,120 0,0 Z"></path>
+        </svg>
+    </div>
+
+    <!-- Curved Route / Section Transition (Dennis Snellenberg style) -->
+    <div id="page-transition" aria-hidden="true">
+        <svg class="curtain-curve-top" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,120 L1440,120 L1440,120 Q720,0 0,120 Z"></path>
+        </svg>
+        <div class="page-transition-inner">
+            <span class="page-transition-dot"></span>
+            <span id="page-transition-label" class="display">About</span>
+        </div>
+        <svg class="curtain-curve" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,0 L1440,0 L1440,0 Q720,120 0,0 Z"></path>
+        </svg>
+    </div>
+
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <header id="site-header" class="site-header">
+        <div class="max-w-6xl mx-auto px-6 py-3.5 flex items-center justify-between">
+            <a href="#home" class="display text-lg font-extrabold tracking-tight uppercase magnetic"><span>Fittra<span class="text-[var(--red)]">.</span></span></a>
+            <nav class="hidden md:flex gap-8 text-[0.9rem] font-medium" aria-label="Main">
+                <a class="nav-link magnetic" href="#about"><span>About</span></a>
+                <a class="nav-link magnetic" href="#projects"><span>Projects</span></a>
+                <a class="nav-link magnetic" href="#photography-reel"><span>Photography</span></a>
+                <a class="nav-link magnetic" href="#skills"><span>Skills</span></a>
+                <a class="nav-link magnetic" href="#contact"><span>Contact</span></a>
+            </nav>
+            <button id="mobile-menu-btn" class="md:hidden p-2" aria-label="Toggle navigation menu">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 border-t border-[var(--line)] bg-[var(--paper)]">
+            <a href="#about" class="block py-3 border-b border-[var(--line)]">About</a>
+            <a href="#projects" class="block py-3 border-b border-[var(--line)]">Projects</a>
+            <a href="#photography-reel" class="block py-3 border-b border-[var(--line)]">Photography</a>
+            <a href="#skills" class="block py-3 border-b border-[var(--line)]">Skills</a>
+            <a href="#contact" class="block py-3 font-semibold">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero (Akaru-inspired editorial layout) -->
+        <section id="home" class="max-w-6xl mx-auto px-6 pt-10 pb-16 md:pt-14 md:pb-20">
+            <div class="hero-top-meta mono text-xs uppercase tracking-widest text-[var(--muted)] pb-6 mb-10 border-b border-[var(--line)] flex flex-wrap items-center justify-between gap-3">
+                <span>Muhammad Fittra Novria Rizky</span>
+                <span>06&deg;55&prime;S 107&deg;36&prime;E &middot; Bandung, ID</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+                <div class="md:col-span-7 order-2 md:order-1">
+                    <p class="mono text-xs uppercase tracking-widest text-[var(--red)] mb-5">Computer Science &middot; UI/UX &middot; Photography</p>
+                    <h1 class="text-5xl sm:text-6xl lg:text-[4.5rem] font-extrabold tracking-tight">
+                        Crafting digital interfaces, code &amp; visual stories.
+                    </h1>
+                    <p class="mt-6 text-lg max-w-lg text-[var(--muted)]">
+                        I am Fittra, a Computer Science student at Universitas Pendidikan Indonesia who builds clean, usable interfaces and the systems behind them.
+                    </p>
+                    <div class="mt-9 flex flex-wrap items-center gap-6">
+                        <a href="#projects" class="btn btn-solid magnetic"><span>Explore works</span></a>
+                        <a href="#contact" class="btn btn-line magnetic"><span>Start a conversation</span></a>
+                    </div>
+                </div>
+                <div class="md:col-span-5 order-1 md:order-2">
+                    <div class="arch-wrap">
+                        <div class="arch">
+                            <img src="images/foto_profil.png" alt="Muhammad Fittra Novria Rizky">
+                        </div>
+                        <span class="hero-coord mono">FITTRA / 01</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-14 pt-6 border-t border-[var(--line)] flex items-center justify-between text-xs mono uppercase tracking-widest text-[var(--muted)]">
+                <span>Selected Works &amp; Visual Archive</span>
+                <a href="#about" class="hover:text-[var(--red)] transition-colors">Scroll to explore <i class="fa-solid fa-arrow-down ml-1.5"></i></a>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="section">
+            <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-10">
+                <h2 class="md:col-span-4 text-4xl font-bold">About</h2>
+                <div class="md:col-span-8 max-w-2xl space-y-5 text-lg">
+                    <p>Hello, I am Fittra. I am a Computer Science student at Universitas Pendidikan Indonesia with a strong curiosity and a passion for learning new things.</p>
+                    <p>During my studies I have taken part in several committees and organizations, including BEM. Those experiences built my communication, teamwork and adaptability.</p>
+                    <p>I am most interested in UI/UX and design, and I am always open to learning through new experiences and opportunities.</p>
+                    <dl class="facts grid grid-cols-2 gap-x-8 pt-8 mt-8 border-t border-[var(--line)] text-base">
+                        <div><dt>Studying</dt><dd>Computer Science, UPI</dd></div>
+                        <div><dt>Organizations</dt><dd>BEM and committees</dd></div>
+                        <div><dt>Focus</dt><dd>UI/UX and web design</dd></div>
+                        <div><dt>Based in</dt><dd>Bandung, Indonesia</dd></div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Work / Projects (Dennis Snellenberg style) -->
+        <section id="projects" class="section">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+                    <div>
+                        <p class="mono text-xs uppercase tracking-widest text-[var(--red)] mb-2">Recent Work</p>
+                        <h2 class="text-4xl font-bold">Selected Projects</h2>
+                    </div>
+                    <p class="mono text-xs uppercase tracking-widest text-[var(--muted)] hidden md:block">Hover to preview &middot; Click to open</p>
+                </div>
+
+                <div id="recent-work-list" class="recent-work-list">
+                    <button type="button" class="work-row" data-work-index="0" onclick="openGameModal()">
+                        <div class="work-row-main">
+                            <div class="work-row-title-wrap">
+                                <span class="mono text-xs text-[var(--muted)] work-row-num">01</span>
+                                <h3>Melawan UFO</h3>
+                            </div>
+                            <p class="work-row-meta">Game Development &middot; Java &amp; MVVM</p>
+                        </div>
+                        <div class="work-mobile-thumb md:hidden">
+                            <img src="images/game/cover.png" alt="Melawan UFO gameplay" onerror="this.remove()">
+                        </div>
+                    </button>
+
+                    <button type="button" class="work-row" data-work-index="1" onclick="openProjectModal('uiux')">
+                        <div class="work-row-main">
+                            <div class="work-row-title-wrap">
+                                <span class="mono text-xs text-[var(--muted)] work-row-num">02</span>
+                                <h3>Fishing Pond Booking App</h3>
+                            </div>
+                            <p class="work-row-meta">UI/UX Redesign &middot; Figma</p>
+                        </div>
+                        <div class="work-mobile-thumb md:hidden">
+                            <img class="portrait-cover" src="images/uiux/information-place.png" alt="Fishing pond booking app, detail screen" onerror="this.remove()">
+                        </div>
+                    </button>
+
+                    <button type="button" class="work-row" data-work-index="2" onclick="openProjectModal('database')">
+                        <div class="work-row-main">
+                            <div class="work-row-title-wrap">
+                                <span class="mono text-xs text-[var(--muted)] work-row-num">03</span>
+                                <h3>Student Management System</h3>
+                            </div>
+                            <p class="work-row-meta">Database &amp; Software &middot; SQL, Java, C++</p>
+                        </div>
+                    </button>
+
+                    <button type="button" class="work-row" data-work-index="3" onclick="openPhotographyModal()">
+                        <div class="work-row-main">
+                            <div class="work-row-title-wrap">
+                                <span class="mono text-xs text-[var(--muted)] work-row-num">04</span>
+                                <h3>Photography</h3>
+                            </div>
+                            <p class="work-row-meta">Visual Archive &middot; Adobe Lightroom</p>
+                        </div>
+                        <div class="work-mobile-thumb md:hidden">
+                            <img class="photo-cover" src="images/photography/waterlily.jpg" alt="Water Lily photography preview" onerror="this.remove()">
+                        </div>
+                    </button>
+                </div>
+
+                <div class="mt-12 flex justify-center">
+                    <a href="https://github.com/FiTTrA990" target="_blank" rel="noopener" class="pill-btn magnetic">
+                        <span>More work on GitHub <i class="fa-solid fa-arrow-up-right-from-square ml-2 text-xs"></i></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dennis Snellenberg Floating Cursor Modal & View Pill -->
+        <div id="work-preview-modal" aria-hidden="true">
+            <div id="work-preview-slider">
+                <div class="work-preview-slide" style="background: #171a21;">
+                    <img src="images/game/cover.png" alt="">
+                </div>
+                <div class="work-preview-slide" style="background: #dad7cf;">
+                    <img class="portrait-cover" src="images/uiux/information-place.png" alt="">
+                </div>
+                <div class="work-preview-slide" style="background: #0e1726;">
+                    <div class="work-preview-code">
+                        <span class="mono text-[11px] uppercase tracking-widest text-[var(--red)]">Relational Schema</span>
+                        <p class="display text-xl font-bold text-white mt-2">Student Management System</p>
+                        <p class="mono text-xs text-slate-400 mt-3">SELECT student_id, gpa FROM academic_records;</p>
+                    </div>
+                </div>
+                <div class="work-preview-slide" style="background: #141a16;">
+                    <img class="photo-cover" src="images/photography/waterlily.jpg" alt="">
+                </div>
+            </div>
+        </div>
+        <div id="work-cursor" aria-hidden="true">View</div>
+
+        <!-- Photography Sliding Showcase (Akaru-style horizontal photo marquee) -->
+        <section id="photography-reel" class="section overflow-hidden">
+            <div class="max-w-6xl mx-auto px-6 flex flex-wrap items-end justify-between gap-6 mb-10">
+                <div>
+                    <p class="mono text-xs uppercase tracking-widest text-[var(--red)] mb-2">Visual Archive</p>
+                    <h2 class="text-4xl font-bold">Photography in Motion</h2>
+                </div>
+                <button type="button" onclick="openPhotographyModal()" class="btn btn-line text-sm magnetic">
+                    <span>Open full gallery <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i></span>
+                </button>
+            </div>
+            <div class="photo-marquee" aria-label="Sliding photography gallery">
+                <div id="photo-marquee-track" class="photo-marquee-track"></div>
+            </div>
+        </section>
+
+        <!-- Skills (Akaru-style numbered expertise pillars) -->
+        <section id="skills" class="section">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-10 mb-14">
+                    <div class="md:col-span-4">
+                        <p class="mono text-xs uppercase tracking-widest text-[var(--red)] mb-2">Expertise</p>
+                        <h2 class="text-4xl font-bold">Skills &amp; Craft</h2>
+                    </div>
+                    <p class="md:col-span-8 max-w-xl text-lg text-[var(--muted)]">
+                        Combining interface design, front-end craftsmanship, and structured engineering to ship thoughtful digital experiences.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                    <div class="skill-pillar">
+                        <div class="skill-pillar-head">
+                            <span class="mono text-xs text-[var(--red)]">01 /</span>
+                            <h3>Design &amp; Visual</h3>
+                        </div>
+                        <ul class="skill-list">
+                            <li>UI / UX Design</li>
+                            <li>Wireframing &amp; Prototyping</li>
+                            <li>Figma</li>
+                            <li>Adobe Lightroom</li>
+                            <li>Photography</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-pillar">
+                        <div class="skill-pillar-head">
+                            <span class="mono text-xs text-[var(--red)]">02 /</span>
+                            <h3>Development</h3>
+                        </div>
+                        <ul class="skill-list">
+                            <li>JavaScript</li>
+                            <li>HTML &amp; CSS / Tailwind</li>
+                            <li>Java (Swing, MVVM)</li>
+                            <li>Database &amp; SQL</li>
+                            <li>C &amp; C++</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-pillar">
+                        <div class="skill-pillar-head">
+                            <span class="mono text-xs text-[var(--red)]">03 /</span>
+                            <h3>Collaboration</h3>
+                        </div>
+                        <ul class="skill-list">
+                            <li>Communication</li>
+                            <li>Teamwork &amp; Adaptability</li>
+                            <li>Time Management</li>
+                            <li>Reading Documentation</li>
+                            <li>Fast &amp; Continuous Learning</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="contact py-20">
+            <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-14">
+                <div class="md:col-span-5">
+                    <h2 class="text-4xl font-bold text-white">Let's work together</h2>
+                    <p class="mt-5 max-w-sm">Have a project, a question about an organization, or feedback on a design? Write to me.</p>
+                    <p class="mt-8"><a href="mailto:fitravg5@gmail.com" class="underline underline-offset-4">fitravg5@gmail.com</a></p>
+                    <p class="mt-1">Bandung, Indonesia</p>
+                    <p class="mt-6 flex gap-6">
+                        <a href="https://github.com/FiTTrA990" target="_blank" rel="noopener" class="underline underline-offset-4">GitHub</a>
+                        <a href="https://www.linkedin.com/in/muhammad-fittra-novria-rizky-760045335/" target="_blank" rel="noopener" class="underline underline-offset-4">LinkedIn</a>
+                        <!-- Add your Instagram profile URL below when ready:
+                        <a href="https://instagram.com/username" target="_blank" rel="noopener" class="underline underline-offset-4">Instagram</a>
+                        -->
+                    </p>
+                </div>
+                <form id="contact-form" onsubmit="handleFormSubmit(event)" class="md:col-span-7 space-y-5">
+                    <div><label for="name">Name</label><input type="text" id="name" required></div>
+                    <div><label for="email">Email</label><input type="email" id="email" required></div>
+                    <div><label for="message">Message</label><textarea id="message" rows="4" required class="resize-none"></textarea></div>
+                    <button type="submit" class="btn bg-white text-[var(--ink)] hover:bg-[var(--red)] hover:text-white magnetic"><span>Send message</span></button>
+                </form>
+            </div>
+            <footer class="max-w-6xl mx-auto px-6 mt-20 pt-8 border-t border-[#2b364d]">
+                <div class="flex flex-wrap items-center justify-between gap-4 text-xs mono uppercase tracking-widest text-[#8b95a8]">
+                    <span>&copy; <span id="current-year"></span> Muhammad Fittra Novria Rizky</span>
+                    <span>Bandung, Indonesia</span>
+                </div>
+                <div class="footer-wordmark-wrap" aria-label="Fittra">
+                    <a href="#home" class="footer-wordmark display">FITTRA</a>
+                </div>
+            </footer>
+        </section>
+    </main>
+
+    <!-- Game project modal: video, screenshots, GitHub link (filled by script.js) -->
+    <div id="game-modal" class="fixed inset-0 bg-slate-950/80 z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300" onclick="if (event.target === this) closeGameModal()">
+        <div class="bg-white text-slate-900 rounded-md w-full max-w-4xl overflow-hidden shadow-2xl flex flex-col" style="max-height: 92vh;">
+            <div class="p-4 border-b border-slate-200 flex justify-between items-center flex-shrink-0">
+                <h3 id="game-modal-title" class="font-bold text-xl"></h3>
+                <button onclick="closeGameModal()" class="text-slate-400 hover:text-slate-900 px-2 text-2xl" aria-label="Close">&times;</button>
+            </div>
+            <div id="game-modal-content" class="overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <!-- Project details modal (wider and scrollable, for the UI/UX screen strip) -->
+    <div id="project-modal" class="fixed inset-0 bg-slate-950/80 z-50 flex items-center justify-center p-4 hidden opacity-0 transition-opacity duration-300" onclick="if (event.target === this) closeProjectModal()">
+        <div class="bg-white rounded-md max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative text-slate-900">
+            <button onclick="closeProjectModal()" class="absolute top-3 right-4 text-slate-400 hover:text-slate-900 text-2xl" aria-label="Close">&times;</button>
+            <div id="project-modal-content"></div>
+        </div>
+    </div>
+
+    <!-- Photography modal -->
+    <div id="photography-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-6 hidden opacity-0 transition-opacity duration-300" onclick="if (event.target === this) closePhotographyModal()">
+        <div class="bg-[#0b111d] border border-white/10 rounded-lg max-w-5xl w-full overflow-hidden shadow-2xl text-white flex flex-col" style="max-height: 90vh;">
+            <div class="px-5 py-4 bg-[#0e1726] flex justify-between items-center border-b border-white/10 flex-shrink-0">
+                <div class="flex items-center gap-3">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[var(--red)]"></span>
+                    <div>
+                        <h3 class="font-bold text-lg leading-none">Photography</h3>
+                        <p id="photo-modal-subtitle" class="text-xs text-slate-400 mt-1">Selected frames &amp; stories</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="photo-header-back" onclick="backToGallery()" class="hidden px-3 py-1.5 text-xs font-semibold rounded bg-white/10 hover:bg-white/20 text-slate-200 transition-colors">
+                        <i class="fa-solid fa-table-cells mr-1.5"></i>All frames
+                    </button>
+                    <button onclick="closePhotographyModal()" class="w-9 h-9 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 text-2xl transition-colors" aria-label="Close">&times;</button>
+                </div>
+            </div>
+
+            <div id="photo-gallery-view" class="p-5 sm:p-6 overflow-y-auto">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                    <p class="text-slate-300 text-sm">Select a frame to inspect it in full and read the story behind the shot.</p>
+                    <span id="photo-count-badge" class="text-xs font-medium tracking-wider uppercase px-2.5 py-1 rounded bg-white/5 border border-white/10 text-slate-300"></span>
+                </div>
+                <div id="photo-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+
+            <div id="photo-detail-view" class="hidden flex-col overflow-y-auto">
+                <div class="grid grid-cols-1 md:grid-cols-12">
+                    <div id="photo-stage" class="md:col-span-8 relative bg-[#05080f] overflow-hidden flex items-center justify-center p-4 sm:p-6" style="min-height: 300px;">
+                        <img id="photo-stage-ambient" src="" alt="" aria-hidden="true">
+                        <img id="photo-detail-img" src="" alt="" onclick="togglePhotoZoom(event)" class="relative z-10 max-h-[54vh] w-full object-contain rounded cursor-zoom-in">
+                        <span id="photo-zoom-hint" class="z-10">Click photo to zoom</span>
+                        <button onclick="prevPhoto()" class="photo-nav-btn left-3 z-20" aria-label="Previous photo"><i class="fa-solid fa-chevron-left"></i></button>
+                        <button onclick="nextPhoto()" class="photo-nav-btn right-3 z-20" aria-label="Next photo"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                    <div class="md:col-span-4 p-5 sm:p-6 flex flex-col justify-between border-t md:border-t-0 md:border-l border-white/10 bg-[#0e1726]/60">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span id="photo-detail-index" class="text-xs font-semibold tracking-widest uppercase text-[var(--red)]"></span>
+                                <span id="photo-detail-tag" class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300"></span>
+                            </div>
+                            <h4 id="photo-detail-title" class="display font-bold text-2xl text-white mb-3"></h4>
+                            <p id="photo-detail-caption" class="text-slate-300 text-sm leading-relaxed"></p>
+                        </div>
+                        <div class="pt-6 mt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+                            <button onclick="backToGallery()" class="px-4 py-2 bg-[var(--red)] hover:bg-[#b01925] rounded text-sm font-semibold transition-colors">
+                                <i class="fa-solid fa-arrow-left mr-1.5"></i>Back to gallery
+                            </button>
+                            <div class="flex gap-2">
+                                <button onclick="prevPhoto()" class="px-3 py-2 rounded bg-white/10 hover:bg-white/20 text-xs font-medium transition-colors" aria-label="Previous">Prev</button>
+                                <button onclick="nextPhoto()" class="px-3 py-2 rounded bg-white/10 hover:bg-white/20 text-xs font-medium transition-colors" aria-label="Next">Next</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="photo-filmstrip" class="px-5 py-3 bg-[#080d17] border-t border-white/10 flex gap-2.5 overflow-x-auto"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox: full-size view of a UI/UX screen, with previous/next -->
+    <div id="lightbox" class="fixed inset-0 bg-slate-950/90 z-[60] hidden flex-col items-center justify-center p-4" onclick="closeLightbox()">
+        <button onclick="closeLightbox()" class="absolute top-3 right-4 text-white/70 hover:text-white text-3xl" aria-label="Close">&times;</button>
+        <div class="flex items-center justify-center gap-2 sm:gap-6 w-full">
+            <button onclick="event.stopPropagation(); stepLightbox(-1)" class="lightbox-nav flex-shrink-0 w-10 h-10 rounded-full bg-white/10 hover:bg-white/25 text-white" aria-label="Previous screen"><i class="fa-solid fa-chevron-left"></i></button>
+            <img id="lightbox-img" src="" alt="" onclick="event.stopPropagation()" class="max-h-[80vh] max-w-full object-contain min-w-0">
+            <button onclick="event.stopPropagation(); stepLightbox(1)" class="lightbox-nav flex-shrink-0 w-10 h-10 rounded-full bg-white/10 hover:bg-white/25 text-white" aria-label="Next screen"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+        <p id="lightbox-caption" class="text-white text-sm mt-4 text-center max-w-md"></p>
+    </div>
+
+    <!-- Back to top button -->
+    <button id="back-to-top" class="magnetic" type="button" onclick="navigateToSection('#home', 'Home')" aria-label="Back to top">
+        <span><i class="fa-solid fa-arrow-up"></i></span>
+    </button>
+
+    <!-- Toast -->
+    <div id="toast-msg" class="fixed bottom-6 right-6 bg-[#0e1726] text-white px-6 py-4 rounded shadow-2xl border-l-4 border-[#d3202f] transform translate-y-32 transition-transform duration-300 z-50" role="status">
+        <h4 class="font-bold text-sm">Email draft ready</h4>
+        <p class="text-xs text-slate-300">Opening your email app to message fitravg5@gmail.com.</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

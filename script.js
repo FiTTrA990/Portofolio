@@ -266,39 +266,74 @@ lightbox.addEventListener('touchend', (e) => {
 }, { passive: true });
 
 /* -------------------------------------------------------------
-   GAME PROJECT: MELAWAN UFO
-   Fill in the object below, then put the files in "images/game/":
-   - images/game/cover.png       (picture shown on the project row)
-   - images/game/shot1.png ...   (screenshots, add as many as you like)
-   - images/game/gameplay.mp4    (optional; keep it under about 25 MB)
-   Set "video" to '' if you have no video.
+   MEDIA SHOWCASE PROJECTS (Melawan UFO & MedSafe)
+   Put MedSafe files in "images/medsafe/":
+   - images/medsafe/cover.png     (preview on project row & hover card)
+   - images/medsafe/shot1.png ... (screenshots, add/remove entries below)
+   - images/medsafe/demo.mp4      (optional demo video, under ~25 MB)
 ------------------------------------------------------------- */
-const gameProject = {
-    title: 'Melawan UFO',
-    description: 'A 2D shooter game written in Java with Swing and an MVVM architecture. The player pilots a ship, shoots incoming UFOs, and dodges obstacles.',
-    tech: ['Java', 'Swing', 'MVVM'],
-    github: 'https://github.com/FiTTrA990/GameUFO.git',
-    video: 'images/game/gameplay.mp4',
-    images: [
-        { src: 'images/game/shot1.png', caption: 'Gameplay' },
-        { src: 'images/game/shot2.png', caption: 'Game over screen' },
-        { src: 'images/game/shot3.png', caption: 'Main menu' }
-    ]
+const mediaProjects = {
+    game: {
+        title: 'Melawan UFO',
+        description: 'A 2D shooter game written in Java with Swing and an MVVM architecture. The player pilots a ship, shoots incoming UFOs, and dodges obstacles.',
+        tech: ['Java', 'Swing', 'MVVM'],
+        github: 'https://github.com/FiTTrA990/GameUFO.git',
+        video: 'images/game/gameplay.mp4',
+        images: [
+            { src: 'images/game/shot1.png', caption: 'Gameplay' },
+            { src: 'images/game/shot2.png', caption: 'Game over screen' },
+            { src: 'images/game/shot3.png', caption: 'Main menu' }
+        ]
+    },
+    medsafe: {
+        title: 'MedSafe',
+        description: 'A security-focused medical record web application built with Flask and SQLite. Sensitive patient fields (NIK, complaints, and diagnoses) are encrypted with AES-256-GCM, passwords are hashed with bcrypt, and routes are protected by JWT authentication and strict role-based access control (Patient, Doctor, Admin).',
+        tech: ['Python', 'Flask', 'SQLite', 'AES-256-GCM', 'bcrypt', 'JWT'],
+        github: 'https://github.com/FiTTrA990/medsafe.git',
+        video: 'images/medsafe/demo.mp4',
+        images: [
+            { src: 'images/medsafe/shot1.png', caption: 'Patient portal & encrypted medical record form' },
+            { src: 'images/medsafe/shot2.png', caption: 'Doctor view & encrypted diagnosis' },
+            { src: 'images/medsafe/shot3.png', caption: 'Admin panel & ciphertext-only database view' }
+        ]
+    }
 };
 
 const gameModal = document.getElementById('game-modal');
 const gameModalContent = document.getElementById('game-modal-content');
+let activeMediaKey = 'game';
 let gameImageIndex = 0;
 
+function handleMediaShotError(imgEl, srcPath) {
+    imgEl.onerror = null;
+    imgEl.style.display = 'none';
+    const stage = imgEl.parentElement;
+    if (stage.querySelector('.media-shot-placeholder')) return;
+    const holder = document.createElement('div');
+    holder.className = 'media-shot-placeholder text-center px-6 py-10 text-slate-400';
+    holder.innerHTML = `
+        <i class="fa-regular fa-image text-3xl text-slate-500 mb-3 block"></i>
+        <p class="text-sm font-medium text-slate-300">Screenshot not added yet</p>
+        <p class="text-xs text-slate-500 mt-1">Place file at <code>${srcPath}</code></p>`;
+    stage.appendChild(holder);
+}
+
 function showGameImage(i) {
-    const n = gameProject.images.length;
+    const project = mediaProjects[activeMediaKey];
+    if (!project || !project.images.length) return;
+    const n = project.images.length;
     gameImageIndex = (i + n) % n;
-    const shot = gameProject.images[gameImageIndex];
+    const shot = project.images[gameImageIndex];
     const img = document.getElementById('game-shot');
     const cap = document.getElementById('game-shot-caption');
+    const oldPlaceholder = img.parentElement.querySelector('.media-shot-placeholder');
+    if (oldPlaceholder) oldPlaceholder.remove();
+
+    img.onerror = null;
     img.style.display = '';
     img.src = shot.src;
     img.alt = shot.caption;
+    img.onerror = () => handleMediaShotError(img, shot.src);
     cap.textContent = shot.caption;
     document.querySelectorAll('#game-thumbs button').forEach((btn, idx) => {
         btn.classList.toggle('ring-2', idx === gameImageIndex);
@@ -308,18 +343,20 @@ function showGameImage(i) {
 function nextGameImage() { showGameImage(gameImageIndex + 1); }
 function prevGameImage() { showGameImage(gameImageIndex - 1); }
 
-function openGameModal() {
-    const g = gameProject;
+function openMediaModal(key = 'game') {
+    const g = mediaProjects[key];
+    if (!g) return;
+    activeMediaKey = key;
     document.getElementById('game-modal-title').textContent = g.title;
 
     const video = g.video
-        ? `<video controls preload="metadata" class="w-full bg-black" style="max-height: 55vh;" src="${g.video}"></video>`
+        ? `<video controls preload="metadata" class="w-full bg-black" style="max-height: 55vh;" src="${g.video}" onerror="this.remove()"></video>`
         : '';
 
     const gallery = g.images.length ? `
         <div class="p-4 sm:p-6">
             <div class="relative bg-slate-900 flex items-center justify-center" style="min-height: 240px;">
-                <img id="game-shot" src="" alt="" class="w-full object-contain" style="max-height: 50vh;" onerror="this.style.display='none'">
+                <img id="game-shot" src="" alt="" class="w-full object-contain" style="max-height: 50vh;">
                 ${g.images.length > 1 ? `
                 <button onclick="prevGameImage()" class="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 hover:bg-black text-white" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
                 <button onclick="nextGameImage()" class="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 hover:bg-black text-white" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>` : ''}
@@ -338,14 +375,19 @@ function openGameModal() {
             <div class="flex flex-wrap gap-2 mt-4">
                 ${g.tech.map(t => `<span class="px-3 py-1 bg-slate-100 text-sm font-medium">${t}</span>`).join('')}
             </div>
+            ${g.github ? `
             <a href="${g.github}" target="_blank" rel="noopener" class="btn btn-solid mt-6">
                 <i class="fa-brands fa-github mr-2"></i>View source on GitHub
-            </a>
+            </a>` : ''}
         </div>`;
 
     if (g.images.length) showGameImage(0);
     gameModal.classList.remove('hidden');
     setTimeout(() => gameModal.classList.remove('opacity-0'), 10);
+}
+
+function openGameModal() {
+    openMediaModal('game');
 }
 
 function closeGameModal() {

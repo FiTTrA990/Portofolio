@@ -157,7 +157,7 @@
                 </div>
 
                 <div id="recent-work-list" class="recent-work-list">
-                    <button type="button" class="work-row" data-work-index="0" onclick="openGameModal()">
+                    <button type="button" class="work-row" data-work-index="0" onclick="openMediaModal('game')">
                         <div class="work-row-main">
                             <div class="work-row-title-wrap">
                                 <span class="mono text-xs text-[var(--muted)] work-row-num">01</span>
@@ -193,10 +193,23 @@
                         </div>
                     </button>
 
-                    <button type="button" class="work-row" data-work-index="3" onclick="openPhotographyModal()">
+                    <button type="button" class="work-row" data-work-index="3" onclick="openMediaModal('medsafe')">
                         <div class="work-row-main">
                             <div class="work-row-title-wrap">
                                 <span class="mono text-xs text-[var(--muted)] work-row-num">04</span>
+                                <h3>MedSafe</h3>
+                            </div>
+                            <p class="work-row-meta">Kriptografi &amp; Web Security &middot; Python, Flask</p>
+                        </div>
+                        <div class="work-mobile-thumb md:hidden">
+                            <img src="images/medsafe/cover.png" alt="MedSafe web application preview" onerror="this.parentElement.remove()">
+                        </div>
+                    </button>
+
+                    <button type="button" class="work-row" data-work-index="4" onclick="openPhotographyModal()">
+                        <div class="work-row-main">
+                            <div class="work-row-title-wrap">
+                                <span class="mono text-xs text-[var(--muted)] work-row-num">05</span>
                                 <h3>Photography</h3>
                             </div>
                             <p class="work-row-meta">Visual Archive &middot; Adobe Lightroom</p>
@@ -208,7 +221,7 @@
                 </div>
 
                 <div class="mt-12 flex justify-center">
-                    <a href="https://github.com/FiTTrA990" target="_blank" rel="noopener" class="pill-btn magnetic">
+                    <a href="https://github.com/FiTTrA990/medsafe.git" target="_blank" rel="noopener" class="pill-btn magnetic">
                         <span>More work on GitHub <i class="fa-solid fa-arrow-up-right-from-square ml-2 text-xs"></i></span>
                     </a>
                 </div>
@@ -230,6 +243,14 @@
                         <p class="display text-xl font-bold text-white mt-2">Student Management System</p>
                         <p class="mono text-xs text-slate-400 mt-3">SELECT student_id, gpa FROM academic_records;</p>
                     </div>
+                </div>
+                <div class="work-preview-slide" style="background: #101926;">
+                    <div class="work-preview-code">
+                        <span class="mono text-[11px] uppercase tracking-widest text-[var(--red)]">Kriptografi &middot; Web Security</span>
+                        <p class="display text-xl font-bold text-white mt-2">MedSafe</p>
+                        <p class="mono text-xs text-slate-400 mt-3">AES-256-GCM &middot; bcrypt &middot; JWT &middot; RBAC</p>
+                    </div>
+                    <img class="work-preview-overlay-img" src="images/medsafe/cover.png" alt="" onerror="this.remove()">
                 </div>
                 <div class="work-preview-slide" style="background: #141a16;">
                     <img class="photo-cover" src="images/photography/waterlily.jpg" alt="">

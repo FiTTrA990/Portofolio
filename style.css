@@ -330,6 +330,7 @@ body.is-ready .hero-stagger { animation-play-state: running; }
     transition: transform .5s cubic-bezier(0.76, 0, 0.24, 1);
 }
 .work-preview-slide {
+    position: relative;
     width: 100%; height: 100%;
     padding: 1.5rem;
     display: flex; align-items: center; justify-content: center;
@@ -338,6 +339,12 @@ body.is-ready .hero-stagger { animation-play-state: running; }
     width: 100%; height: 100%; object-fit: cover;
     border-radius: 0.25rem;
     box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+}
+.work-preview-overlay-img {
+    position: absolute; inset: 1.5rem;
+    width: calc(100% - 3rem) !important;
+    height: calc(100% - 3rem) !important;
+    z-index: 2;
 }
 .work-preview-code {
     width: 100%; height: 100%;

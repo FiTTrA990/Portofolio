@@ -292,9 +292,13 @@ const mediaProjects = {
         github: 'https://github.com/FiTTrA990/medsafe.git',
         video: 'images/medsafe/demo.mp4',
         images: [
-            { src: 'images/medsafe/shot1.png', caption: 'Patient portal & encrypted medical record form' },
-            { src: 'images/medsafe/shot2.png', caption: 'Doctor view & encrypted diagnosis' },
-            { src: 'images/medsafe/shot3.png', caption: 'Admin panel & ciphertext-only database view' }
+            { src: 'images/medsafe/shot1.png', caption: 'Patient portal: diagnosis received & RBAC 403 check' },
+            { src: 'images/medsafe/shot2.png', caption: 'Doctor dashboard (dr. Budi Santoso) & access control test' },
+            { src: 'images/medsafe/shot3.png', caption: 'Encrypted complaint submitted by patient' },
+            { src: 'images/medsafe/shot4.png', caption: 'Patient portal: Daftar Berobat form' },
+            { src: 'images/medsafe/shot5.png', caption: 'Doctor isolation (dr. Rina Pratiwi): cannot view other doctors’ patients' },
+            { src: 'images/medsafe/shot6.png', caption: 'Admin panel: user management & ciphertext-only database view' },
+            { src: 'images/medsafe/shot7.png', caption: 'Patient registration screen' }
         ]
     }
 };
